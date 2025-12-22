@@ -57,8 +57,7 @@ app.post("/api/login", async (req, res) => {
   }
 });
 
-/* ================= BOOK CRUD ================= */
-// Add Book (Admin)
+
 app.post("/api/books", async (req, res) => {
   try {
     const { title, author, isbn, copies } = req.body;
@@ -75,7 +74,6 @@ app.post("/api/books", async (req, res) => {
   }
 });
 
-// Get All Books
 app.get("/api/books", async (req, res) => {
   try {
     const books = await Book.find();
@@ -85,7 +83,6 @@ app.get("/api/books", async (req, res) => {
   }
 });
 
-// Update Book (Admin/Teacher)
 app.put("/api/books/:id", async (req, res) => {
   try {
     const { title, author, isbn, copies } = req.body;
@@ -101,7 +98,6 @@ app.put("/api/books/:id", async (req, res) => {
   }
 });
 
-// Delete Book (Admin)
 app.delete("/api/books/:id", async (req, res) => {
   try {
     await Book.findByIdAndDelete(req.params.id);
@@ -111,7 +107,6 @@ app.delete("/api/books/:id", async (req, res) => {
   }
 });
 
-/* ================= ISSUE BOOK ================= */
 app.post("/api/issue", async (req, res) => {
   try {
     const { admissionNo, bookId } = req.body;
@@ -123,7 +118,6 @@ app.post("/api/issue", async (req, res) => {
       return res.status(400).json({ message: "No copies available" });
     }
 
-    // Check if already issued
     const alreadyIssued = await IssuedBook.findOne({ 
       admissionNo, 
       bookId, 
@@ -134,7 +128,7 @@ app.post("/api/issue", async (req, res) => {
     }
 
     const returnDate = new Date();
-    returnDate.setDate(returnDate.getDate() + 14); // 14 days return
+    returnDate.setDate(returnDate.getDate() + 14);
 
     await IssuedBook.create({
       admissionNo,
@@ -152,8 +146,7 @@ app.post("/api/issue", async (req, res) => {
   }
 });
 
-/* ================= GET ISSUED BOOKS ================= */
-// Get issued books for specific student
+
 app.get("/api/issued/:admissionNo", async (req, res) => {
   try {
     const data = await IssuedBook.find({ 
@@ -165,7 +158,6 @@ app.get("/api/issued/:admissionNo", async (req, res) => {
   }
 });
 
-// Get all issued books (for Teacher/Admin)
 app.get("/api/issued", async (req, res) => {
   try {
     const data = await IssuedBook.find().populate("bookId");
@@ -175,7 +167,6 @@ app.get("/api/issued", async (req, res) => {
   }
 });
 
-/* ================= RETURN BOOK ================= */
 app.post("/api/return/:id", async (req, res) => {
   try {
     const issuedBook = await IssuedBook.findById(req.params.id);

@@ -3,7 +3,6 @@ const bcrypt = require("bcrypt");
 const User = require("../models/User");
 const router = express.Router();
 
-/* STUDENT & TEACHER SIGNUP */
 router.post("/signup", async (req, res) => {
   const { name, admissionNo, role, password } = req.body;
   const hashed = bcrypt.hashSync(password, 10);
@@ -12,11 +11,9 @@ router.post("/signup", async (req, res) => {
   res.json({ message: "Signup successful" });
 });
 
-/* LOGIN */
 router.post("/login", async (req, res) => {
   const { admissionNo, password } = req.body;
 
-  // ADMIN LOGIN (STATIC)
   if (admissionNo === "admin" && password === "admin123") {
     return res.json({ role: "admin" });
   }
